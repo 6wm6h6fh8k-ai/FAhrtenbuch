@@ -1,2 +1,4 @@
-# FAhrtenbuch
-FB ,,
+# Fahrtenbuch PWA
+Alle Dateien entpacken. Kostenloses Hosting: github.com Konto anlegen, öffentliches Repository `fahrtenbuch` erstellen, alle App-Dateien direkt ins Hauptverzeichnis hochladen und committen. Settings > Pages > Deploy from a branch > main > /(root) > Save. HTTPS-Adresse nach Bereitstellung öffnen. Auf iPhone in Safari: Teilen > Zum Home-Bildschirm > gegebenenfalls Als Web-App öffnen > Hinzufügen. App starten, Offline-Status abwarten, Flugmodus testen. Erst danach echte Daten eingeben.
+
+Windows-Test: mit installiertem Python im Ordner `py -m http.server 8000` starten und http://localhost:8000 öffnen. Alle Fahrten werden manuell eingegeben. Keine Standortberechtigung erforderlich. Daten werden lokal im Webspeicher gespeichert, nicht synchronisiert. Regelmäßig JSON-Sicherungen in Dateien speichern; Browserdaten können gelöscht werden. Nur Programmdateien, niemals Sicherungen, öffentlich hochladen. CSV enthält die aktuelle Filterauswahl. JSON-Wiederherstellung ersetzt den gesamten Bestand. Ein Fahrzeug, ganze Kilometer, keine steuerliche Revisionssicherheit. Bei Code-Updates Cache-Version in sw.js erhöhen; alle App-Fenster schließen und erneut öffnen. Keine externen Bibliotheken.
