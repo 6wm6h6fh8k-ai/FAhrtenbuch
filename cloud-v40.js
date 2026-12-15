@@ -22,5 +22,5 @@ $('cloudLogin').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!configu
 $('cloudLogout').onclick=()=>{if(busy)return;session=null;localStorage.removeItem(sk);conflict=null;$('cloudResolve').hidden=true;say('Abgemeldet. Lokale Daten bleiben erhalten.');};
 $('cloudSync').onclick=sync;
 $('cloudResolve').onclick=async()=>{if(!conflict||busy)return;let c=conflict;await exportFile('Cloud-Konflikt.json',JSON.stringify({version:2,...c.remote.data},null,2),'application/json');say('Cloud-Sicherung angeboten. Sichere auch lokale Daten über JSON. Danach kannst du Konflikte durch manuelles Angleichen der betroffenen Fahrten/Favoriten lösen.');conflict=null;$('cloudResolve').hidden=true;};
-window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,10000);if(session)sync();else say(configured()?'Bitte mit deinem Konto anmelden.':'Cloud noch nicht eingerichtet – lokale Nutzung möglich.');
+window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(sync,20000);if(session)sync();else say(configured()?'Bitte mit deinem Konto anmelden.':'Cloud noch nicht eingerichtet – lokale Nutzung möglich.');
 })();
